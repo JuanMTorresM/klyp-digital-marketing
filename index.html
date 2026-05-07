@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KLYP — Crea. Edita. Impacta.</title>
+  <meta name="description" content="KLYP ayuda a creadores de contenido a crear, editar y hacer crecer su presencia digital con edición de video, gestión de redes, estrategias digitales, branding personal y asesorías." />
+  <meta name="theme-color" content="#080E1A" />
+  <meta property="og:title" content="KLYP — Crea. Edita. Impacta." />
+  <meta property="og:description" content="Plataforma/servicio para potenciar clips, videos cortos y redes sociales." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/logo-klyp.png" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            klyp: { 400:'#748ffc', 500:'#5c7cfa', 600:'#4c6ef5' },
+            dark: {
+              50:'#C8CDD3', 100:'#8B95A5', 200:'#5A6577', 300:'#3D4654',
+              400:'#2A3340', 500:'#1E2736', 600:'#172031', 700:'#111927',
+              800:'#0C1322', 900:'#080E1A'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Inter',sans-serif;background:#080E1A;color:#C8CDD3}
+    .gradient-text{background:linear-gradient(135deg,#ff922b,#ff6b6b,#da77f2,#748ffc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .gradient-text-warm{background:linear-gradient(135deg,#ffd43b,#ff922b,#ff6b6b);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .bg-grid{background-image:linear-gradient(rgba(255,146,43,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,146,43,.025) 1px,transparent 1px);background-size:60px 60px}
+    .nav-blur{backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+    .logo-nav{height:44px;width:auto;object-fit:contain;transition:transform .3s}
+    .logo-hero{height:clamp(165px,24vw,285px);width:auto;object-fit:contain;filter:drop-shadow(0 0 42px rgba(255,146,43,.15)) drop-shadow(0 0 90px rgba(218,119,242,.08));animation:logoPulse 4s ease-in-out infinite}
+    .logo-footer{height:42px;width:auto;object-fit:contain}
+    .logo-cta{height:clamp(90px,11vw,130px);width:auto;object-fit:contain;filter:drop-shadow(0 0 30px rgba(255,146,43,.14))}
+    @keyframes logoPulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 42px rgba(255,146,43,.15)) drop-shadow(0 0 90px rgba(218,119,242,.08))}50%{transform:scale(1.02);filter:drop-shadow(0 0 62px rgba(255,146,43,.25)) drop-shadow(0 0 105px rgba(218,119,242,.12))}}
+    .logo-glow-ring{position:absolute;width:120%;height:120%;top:-10%;left:-10%;border-radius:50%;background:radial-gradient(circle,rgba(255,146,43,.065) 0%,transparent 70%);animation:ringPulse 5s ease-in-out infinite;pointer-events:none}
+    @keyframes ringPulse{0%,100%{transform:scale(.9);opacity:.5}50%{transform:scale(1.15);opacity:1}}
+    .orb{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none;animation:float 8s ease-in-out infinite}
+    @keyframes float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-30px) scale(1.05)}}
+    @keyframes floatDelay{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(20px) scale(.95)}}
+    .badge-pill{background:linear-gradient(135deg,rgba(255,146,43,.09),rgba(218,119,242,.05));border:1px solid rgba(255,146,43,.15)}
+    .btn-primary{background:linear-gradient(135deg,#ff922b,#f76707);transition:all .3s;position:relative;overflow:hidden}
+    .btn-primary::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent);transition:left .5s}
+    .btn-primary:hover::before{left:100%}
+    .btn-primary:hover{box-shadow:0 8px 30px rgba(255,146,43,.4);transform:translateY(-2px)}
+    .btn-outline{border:1px solid rgba(255,146,43,.3);transition:all .3s}
+    .btn-outline:hover{background:rgba(255,146,43,.1);border-color:rgba(255,146,43,.5);transform:translateY(-2px)}
+    .mobile-menu{max-height:0;overflow:hidden;transition:max-height .4s}
+    .mobile-menu.open{max-height:430px}
+    .service-card{transition:all .5s cubic-bezier(.4,0,.2,1);border:1px solid rgba(76,110,245,.08)}
+    .service-card:hover{transform:translateY(-8px);border-color:rgba(255,146,43,.25);box-shadow:0 25px 60px rgba(0,0,0,.4),0 0 40px rgba(255,146,43,.06)}
+    .service-card:hover .service-icon{transform:scale(1.1);box-shadow:0 0 30px rgba(255,146,43,.2)}
+    .service-icon{transition:all .5s cubic-bezier(.4,0,.2,1)}
+    .ig1{background:linear-gradient(135deg,rgba(255,146,43,.2),rgba(255,107,107,.05));border:1px solid rgba(255,146,43,.15)}
+    .ig2{background:linear-gradient(135deg,rgba(124,143,252,.2),rgba(76,110,245,.05));border:1px solid rgba(124,143,252,.15)}
+    .ig3{background:linear-gradient(135deg,rgba(81,207,102,.2),rgba(81,207,102,.05));border:1px solid rgba(81,207,102,.15)}
+    .ig4{background:linear-gradient(135deg,rgba(218,119,242,.2),rgba(218,119,242,.05));border:1px solid rgba(218,119,242,.15)}
+    .ig5{background:linear-gradient(135deg,rgba(255,212,59,.2),rgba(255,146,43,.05));border:1px solid rgba(255,212,59,.15)}
+    .reveal{opacity:0;transform:translateY(30px);transition:all .8s cubic-bezier(.4,0,.2,1)}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+    .counter{font-variant-numeric:tabular-nums}
+    .step-line{background:linear-gradient(180deg,rgba(255,146,43,.45),rgba(218,119,242,.1))}
+    .faq-item{border-bottom:1px solid rgba(255,146,43,.08)}
+    .faq-answer{max-height:0;overflow:hidden;transition:max-height .4s,padding .4s}
+    .faq-item.active .faq-answer{max-height:300px}
+    .faq-item.active .faq-chevron{transform:rotate(180deg)}
+    .faq-chevron{transition:transform .3s}
+    .pricing-card{transition:all .4s;border:1px solid rgba(76,110,245,.1)}
+    .pricing-card:hover{border-color:rgba(255,146,43,.3);transform:translateY(-4px)}
+    .pricing-featured{border-color:rgba(255,146,43,.35);background:linear-gradient(180deg,rgba(255,146,43,.08),rgba(218,119,242,.03))}
+    .featured-badge{background:linear-gradient(135deg,#ff922b,#da77f2)}
+    .toast{transform:translateY(100px);opacity:0;transition:all .4s cubic-bezier(.4,0,.2,1)}
+    .toast.show{transform:translateY(0);opacity:1}
+    .video-mockup{box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 60px rgba(255,146,43,.06)}
+    .tiktok-mockup{background:#000;position:relative;overflow:hidden}
+    .tiktok-mockup .video-bg{position:absolute;inset:0;background:linear-gradient(135deg,#1a0a2e,#0a1628,#1a0a2e)}
+    .tiktok-mockup .video-bg::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 40% at 30% 40%,rgba(255,146,43,.15),transparent),radial-gradient(ellipse 50% 50% at 70% 60%,rgba(218,119,242,.1),transparent)}
+    .tiktok-mockup .silhouette{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:70%;height:75%;background:linear-gradient(to top,rgba(0,0,0,.9) 0%,rgba(0,0,0,.3) 40%,transparent 100%);clip-path:polygon(35% 100%,35% 45%,40% 40%,45% 38%,55% 38%,60% 40%,65% 45%,65% 100%)}
+    .analytics-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);border-radius:14px}
+    .stat-glow{animation:pulseGlow 3s ease-in-out infinite}
+    @keyframes pulseGlow{0%,100%{box-shadow:0 0 20px rgba(255,146,43,.03)}50%{box-shadow:0 0 30px rgba(255,146,43,.1)}}
+    .marquee-track{animation:marquee 30s linear infinite}
+    .marquee-track:hover{animation-play-state:paused}
+    @keyframes marquee{to{transform:translateX(-50%)}}
+    ::-webkit-scrollbar{width:6px}
+    ::-webkit-scrollbar-track{background:#080E1A}
+    ::-webkit-scrollbar-thumb{background:#2A3340;border-radius:3px}
+  </style>
+</head>
+
+<body class="bg-grid antialiased">
+  <div id="toast" class="toast fixed bottom-6 right-6 z-[100] bg-dark-600 border border-orange-500/30 rounded-xl px-6 py-4 flex items-center gap-3 shadow-2xl">
+    <span class="iconify text-orange-400 text-xl" data-icon="lucide:check-circle"></span>
+    <span id="toast-message" class="text-sm text-dark-50">Mensaje enviado</span>
+  </div>
+
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 nav-blur bg-dark-900/80 border-b border-white/[0.04] transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      <a href="#inicio" class="flex items-center gap-3 group" aria-label="Ir al inicio de KLYP">
+        <img src="assets/logo-klyp.png" alt="KLYP" class="logo-nav group-hover:scale-105" />
+      </a>
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#servicios" class="text-sm text-dark-100 hover:text-white transition-colors">Servicios</a>
+        <a href="#proceso" class="text-sm text-dark-100 hover:text-white transition-colors">Proceso</a>
+        <a href="#resultados" class="text-sm text-dark-100 hover:text-white transition-colors">Resultados</a>
+        <a href="#testimonios" class="text-sm text-dark-100 hover:text-white transition-colors">Testimonios</a>
+        <a href="#precios" class="text-sm text-dark-100 hover:text-white transition-colors">Precios</a>
+        <a href="#faq" class="text-sm text-dark-100 hover:text-white transition-colors">FAQ</a>
+      </div>
+      <div class="hidden md:flex items-center gap-4">
+        <a href="#contacto" class="btn-primary text-sm font-medium text-white px-6 py-2.5 rounded-lg inline-flex items-center gap-2">
+          Comenzar ahora <span class="iconify text-base" data-icon="lucide:arrow-right"></span>
+        </a>
+      </div>
+      <button class="md:hidden text-white p-2" onclick="toggleMenu()" aria-label="Abrir menú">
+        <span class="iconify text-2xl" data-icon="lucide:menu" id="menu-icon"></span>
+      </button>
+    </div>
+    <div id="mobile-menu" class="mobile-menu md:hidden bg-dark-800/95 nav-blur border-t border-white/[0.04]">
+      <div class="px-6 py-4 flex flex-col gap-3">
+        <a href="#servicios" onclick="toggleMenu()" class="text-sm text-dark-100 hover:text-white py-2">Servicios</a>
+        <a href="#proceso" onclick="toggleMenu()" class="text-sm text-dark-100 hover:text-white py-2">Proceso</a>
+        <a href="#resultados" onclick="toggleMenu()" class="text-sm text-dark-100 hover:text-white py-2">Resultados</a>
+        <a href="#testimonios" onclick="toggleMenu()" class="text-sm text-dark-100 hover:text-white py-2">Testimonios</a>
+        <a href="#precios" onclick="toggleMenu()" class="text-sm text-dark-100 hover:text-white py-2">Precios</a>
+        <a href="#faq" onclick="toggleMenu()" class="text-sm text-dark-100 hover:text-white py-2">FAQ</a>
+        <a href="#contacto" onclick="toggleMenu()" class="btn-primary text-sm font-medium text-white px-6 py-2.5 rounded-lg text-center mt-2">Comenzar ahora</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section id="inicio" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+      <div class="orb w-[600px] h-[600px] bg-orange-600/10 top-[-150px] left-[-200px]"></div>
+      <div class="orb w-[500px] h-[500px] bg-purple-600/10 bottom-[5%] right-[-150px]" style="animation:floatDelay 10s ease-in-out infinite"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-6 py-16 md:py-24">
+        <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          <div class="reveal text-center lg:text-left">
+            <div class="relative inline-block mb-10">
+              <div class="logo-glow-ring"></div>
+              <img src="assets/logo-klyp.png" alt="Logo de KLYP" class="logo-hero relative z-10" />
+            </div>
+
+            <p class="badge-pill inline-flex items-center gap-2 rounded-full px-4 py-1.5 mb-6">
+              <span class="iconify text-orange-400 text-sm" data-icon="lucide:sparkles"></span>
+              <span class="text-xs font-medium text-orange-300 tracking-wide uppercase">Crea. Edita. Impacta.</span>
+            </p>
+
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-[1.08] tracking-tight mb-6">
+              Tu contenido,<br /><span class="gradient-text">al siguiente nivel</span>
+            </h1>
+
+            <p class="text-base md:text-lg text-dark-100 leading-relaxed mb-10 max-w-lg mx-auto lg:mx-0">
+              KLYP ayuda a creadores de contenido a crear, editar y hacer crecer su presencia digital, optimizando clips, videos cortos y redes sociales para generar mayor alcance e ingresos.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4 mb-12 justify-center lg:justify-start">
+              <a href="#contacto" class="btn-primary text-sm font-semibold text-white px-8 py-3.5 rounded-xl inline-flex items-center justify-center gap-2">
+                Empieza gratis <span class="iconify" data-icon="lucide:arrow-right"></span>
+              </a>
+              <a href="#proceso" class="btn-outline text-sm font-medium text-dark-50 px-8 py-3.5 rounded-xl inline-flex items-center justify-center gap-2">
+                <span class="iconify text-orange-400" data-icon="lucide:play-circle"></span>Ver cómo funciona
+              </a>
+            </div>
+
+            <div class="flex items-center gap-6 sm:gap-8 justify-center lg:justify-start">
+              <div>
+                <div class="text-xl sm:text-2xl font-bold text-white counter" data-target="500">0</div>
+                <div class="text-[11px] text-dark-200 mt-0.5">Creadores activos</div>
+              </div>
+              <div class="w-px h-10 bg-dark-400"></div>
+              <div>
+                <div class="text-xl sm:text-2xl font-bold text-white counter" data-target="12000">0</div>
+                <div class="text-[11px] text-dark-200 mt-0.5">Videos editados</div>
+              </div>
+              <div class="w-px h-10 bg-dark-400"></div>
+              <div>
+                <div class="text-xl sm:text-2xl font-bold text-white">4.9<span class="text-orange-400">★</span></div>
+                <div class="text-[11px] text-dark-200 mt-0.5">Satisfacción</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="reveal relative flex justify-center lg:justify-end" style="transition-delay:.2s">
+            <div class="relative">
+              <div class="video-mockup relative w-[260px] sm:w-[280px] md:w-[300px] bg-dark-700 rounded-[2.5rem] p-3 border border-dark-400/50">
+                <div class="absolute top-0 left-1/2 -translate-x-1/2 w-28 h-6 bg-dark-700 rounded-b-2xl z-20"></div>
+                <div class="rounded-[2rem] overflow-hidden aspect-[9/19.5] relative tiktok-mockup">
+                  <div class="video-bg"></div>
+                  <div class="silhouette"></div>
+                  <div class="absolute inset-0 z-10 flex flex-col">
+                    <div class="flex items-center justify-center gap-6 pt-14 pb-2">
+                      <span class="text-[11px] text-white/40">Siguiendo</span>
+                      <span class="text-[11px] text-white font-semibold border-b border-white/60 pb-0.5">Para ti</span>
+                    </div>
+                    <div class="flex-1"></div>
+                    <div class="absolute right-3 bottom-28 flex flex-col items-center gap-5 z-20">
+                      <div class="flex flex-col items-center gap-1">
+                        <div class="w-9 h-9 rounded-full bg-gradient-to-br from-orange-500 to-pink-500 flex items-center justify-center">
+                          <span class="text-white text-xs font-bold">K</span>
+                        </div>
+                        <div class="w-5 h-5 rounded bg-red-500 flex items-center justify-center -mt-2 border-2 border-black">
+                          <span class="iconify text-white text-[8px]" data-icon="lucide:plus"></span>
+                        </div>
+                      </div>
+                      <div class="flex flex-col items-center gap-0.5"><span class="iconify text-white text-xl" data-icon="lucide:heart"></span><span class="text-[10px] text-white/80">24.5K</span></div>
+                      <div class="flex flex-col items-center gap-0.5"><span class="iconify text-white text-xl" data-icon="lucide:message-circle"></span><span class="text-[10px] text-white/80">1,283</span></div>
+                      <div class="flex flex-col items-center gap-0.5"><span class="iconify text-white text-xl" data-icon="lucide:bookmark"></span><span class="text-[10px] text-white/80">892</span></div>
+                    </div>
+                    <div class="px-4 pb-6 z-10">
+                      <div class="flex items-center gap-2 mb-2">
+                        <span class="text-[13px] text-white font-semibold">@creador.klyp</span>
+                        <span class="iconify text-klyp-400 text-sm" data-icon="lucide:badge-check"></span>
+                      </div>
+                      <p class="text-[11px] text-white/70 leading-relaxed mb-2.5">Cuando editas con KLYP cada video se vuelve más claro, dinámico y compartible 🔥</p>
+                      <div class="flex items-center gap-2">
+                        <span class="iconify text-white/50 text-sm" data-icon="lucide:music"></span>
+                        <span class="text-[10px] text-white/50">Sonido original — creador.klyp</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="absolute -left-14 sm:-left-16 top-1/4 bg-dark-600/90 backdrop-blur-xl border border-dark-400/30 rounded-2xl p-4 w-44 sm:w-48 shadow-2xl hidden md:block" style="animation:float 6s ease-in-out infinite;animation-delay:1s">
+                <div class="flex items-center gap-2 mb-3">
+                  <div class="w-7 h-7 rounded-lg bg-green-500/15 flex items-center justify-center">
+                    <span class="iconify text-green-400 text-sm" data-icon="lucide:trending-up"></span>
+                  </div>
+                  <span class="text-xs font-medium text-dark-50">Alcance</span>
+                </div>
+                <div class="text-xl font-bold text-white">+347%</div>
+                <div class="text-[10px] text-dark-200 mt-1">vs. mes anterior</div>
+                <svg class="mt-2 w-full h-8" viewBox="0 0 160 30" aria-hidden="true">
+                  <polyline fill="none" stroke="#ff922b" stroke-width="2" stroke-linecap="round" points="0,25 20,22 40,20 60,18 80,12 100,14 120,8 140,5 160,2"/>
+                </svg>
+              </div>
+
+              <div class="absolute -right-10 sm:-right-12 bottom-1/3 bg-dark-600/90 backdrop-blur-xl border border-dark-400/30 rounded-2xl p-3.5 w-40 sm:w-44 shadow-2xl hidden md:block" style="animation:floatDelay 7s ease-in-out infinite">
+                <div class="flex items-center gap-2 mb-2">
+                  <div class="w-6 h-6 rounded-md bg-purple-500/15 flex items-center justify-center">
+                    <span class="iconify text-purple-400 text-xs" data-icon="lucide:scissors"></span>
+                  </div>
+                  <span class="text-[11px] font-medium text-dark-50">Editando...</span>
+                </div>
+                <div class="w-full h-2 bg-dark-400 rounded-full overflow-hidden">
+                  <div class="h-full w-3/4 bg-gradient-to-r from-orange-500 to-purple-500 rounded-full"></div>
+                </div>
+                <div class="text-[10px] text-dark-200 mt-1.5">Reel_04.mp4 — 75%</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="relative border-y border-white/[0.04] py-8 overflow-hidden bg-dark-900/50">
+      <div class="max-w-7xl mx-auto px-6 mb-6">
+        <p class="text-center text-xs text-dark-200 uppercase tracking-[0.2em] font-medium">Contenido optimizado para</p>
+      </div>
+      <div class="relative overflow-hidden">
+        <div class="marquee-track flex items-center gap-16 whitespace-nowrap w-max">
+          <span class="text-dark-200/40 text-lg font-bold tracking-wider">YOUTUBE</span>
+          <span class="text-dark-200/40 text-lg font-bold tracking-wider">TIKTOK</span>
+          <span class="text-dark-200/40 text-lg font-bold tracking-wider">INSTAGRAM</span>
+          <span class="text-dark-200/40 text-lg font-bold tracking-wider">TWITCH</span>
+          <span class="text-dark-200/40 text-lg font-bold tracking-wider">TWITTER / X</span>
+          <span class="text-dark-200/40 text-lg font-bold tracking-wider">FACEBOOK</span>
+          <span class="text-dark-200/40 text-lg font-bold tracking-wider">YOUTUBE SHORTS</span>
+          <span class="text-dark-200/40 text-lg font-bold tracking-wider">SPOTIFY</span>
+          <span class="text-dark-200/40 text-lg font-bold tracking-wider">YOUTUBE</span>
+          <span class="text-dark-200/40 text-lg font-bold tracking-wider">TIKTOK</span>
+          <span class="text-dark-200/40 text-lg font-bold tracking-wider">INSTAGRAM</span>
+          <span class="text-dark-200/40 text-lg font-bold tracking-wider">TWITCH</span>
+          <span class="text-dark-200/40 text-lg font-bold tracking-wider">TWITTER / X</span>
+          <span class="text-dark-200/40 text-lg font-bold tracking-wider">FACEBOOK</span>
+          <span class="text-dark-200/40 text-lg font-bold tracking-wider">YOUTUBE SHORTS</span>
+          <span class="text-dark-200/40 text-lg font-bold tracking-wider">SPOTIFY</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicios" class="relative py-24 md:py-32 overflow-hidden">
+      <div class="orb w-[400px] h-[400px] bg-orange-600/5 top-[20%] right-[-200px]" style="animation-delay:2s"></div>
+      <div class="relative z-10 max-w-7xl mx-auto px-6">
+        <div class="text-center max-w-2xl mx-auto mb-20 reveal">
+          <div class="badge-pill inline-flex items-center gap-2 rounded-full px-4 py-1.5 mb-6">
+            <span class="iconify text-orange-400 text-sm" data-icon="lucide:layers"></span>
+            <span class="text-xs font-medium text-orange-300 tracking-wide uppercase">Nuestros servicios</span>
+          </div>
+          <h2 class="text-4xl md:text-5xl font-bold text-white tracking-tight mb-5">Todo lo que necesitas para <span class="gradient-text">brillar</span></h2>
+          <p class="text-dark-100 text-lg leading-relaxed">Desde la edición hasta la estrategia, cada servicio está diseñado para maximizar tu impacto digital.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <article class="service-card bg-dark-700/50 backdrop-blur-sm rounded-2xl p-8 reveal">
+            <div class="service-icon w-14 h-14 rounded-2xl ig1 flex items-center justify-center mb-6">
+              <span class="iconify text-orange-400 text-2xl" data-icon="lucide:film"></span>
+            </div>
+            <h3 class="text-xl font-semibold text-white mb-3">Edición de Video</h3>
+            <p class="text-dark-100 text-sm leading-relaxed mb-5">Reels, TikToks y YouTube Shorts con cortes dinámicos, transiciones creativas, subtítulos estilizados y audio optimizado.</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="text-[10px] font-medium text-orange-300 bg-orange-600/10 px-2.5 py-1 rounded-full">Reels</span>
+              <span class="text-[10px] font-medium text-orange-300 bg-orange-600/10 px-2.5 py-1 rounded-full">TikTok</span>
+              <span class="text-[10px] font-medium text-orange-300 bg-orange-600/10 px-2.5 py-1 rounded-full">Shorts</span>
+            </div>
+          </article>
+
+          <article class="service-card bg-dark-700/50 backdrop-blur-sm rounded-2xl p-8 reveal" style="transition-delay:.1s">
+            <div class="service-icon w-14 h-14 rounded-2xl ig2 flex items-center justify-center mb-6">
+              <span class="iconify text-klyp-400 text-2xl" data-icon="lucide:share-2"></span>
+            </div>
+            <h3 class="text-xl font-semibold text-white mb-3">Gestión de Redes Sociales</h3>
+            <p class="text-dark-100 text-sm leading-relaxed mb-5">Calendarios editoriales, programación inteligente, community management y análisis de métricas para cada plataforma.</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="text-[10px] font-medium text-klyp-300 bg-klyp-600/10 px-2.5 py-1 rounded-full">Calendario</span>
+              <span class="text-[10px] font-medium text-klyp-300 bg-klyp-600/10 px-2.5 py-1 rounded-full">Community</span>
+              <span class="text-[10px] font-medium text-klyp-300 bg-klyp-600/10 px-2.5 py-1 rounded-full">Analytics</span>
+            </div>
+          </article>
+
+          <article class="service-card bg-dark-700/50 backdrop-blur-sm rounded-2xl p-8 reveal" style="transition-delay:.2s">
+            <div class="service-icon w-14 h-14 rounded-2xl ig3 flex items-center justify-center mb-6">
+              <span class="iconify text-green-400 text-2xl" data-icon="lucide:rocket"></span>
+            </div>
+            <h3 class="text-xl font-semibold text-white mb-3">Estrategias de Crecimiento</h3>
+            <p class="text-dark-100 text-sm leading-relaxed mb-5">Planes personalizados de crecimiento orgánico y pagado. Optimización de algoritmos, tendencias y oportunidades de monetización.</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="text-[10px] font-medium text-green-300 bg-green-600/10 px-2.5 py-1 rounded-full">Orgánico</span>
+              <span class="text-[10px] font-medium text-green-300 bg-green-600/10 px-2.5 py-1 rounded-full">Algoritmos</span>
+              <span class="text-[10px] font-medium text-green-300 bg-green-600/10 px-2.5 py-1 rounded-full">Tendencias</span>
+            </div>
+          </article>
+
+          <article class="service-card bg-dark-700/50 backdrop-blur-sm rounded-2xl p-8 reveal" style="transition-delay:.3s">
+            <div class="service-icon w-14 h-14 rounded-2xl ig4 flex items-center justify-center mb-6">
+              <span class="iconify text-purple-400 text-2xl" data-icon="lucide:palette"></span>
+            </div>
+            <h3 class="text-xl font-semibold text-white mb-3">Branding Personal</h3>
+            <p class="text-dark-100 text-sm leading-relaxed mb-5">Identidad visual única, paleta de colores, tipografías, plantillas y guía de estilo para que tu marca sea inconfundible.</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="text-[10px] font-medium text-purple-300 bg-purple-600/10 px-2.5 py-1 rounded-full">Identidad</span>
+              <span class="text-[10px] font-medium text-purple-300 bg-purple-600/10 px-2.5 py-1 rounded-full">Plantillas</span>
+              <span class="text-[10px] font-medium text-purple-300 bg-purple-600/10 px-2.5 py-1 rounded-full">Guía</span>
+            </div>
+          </article>
+
+          <article class="service-card bg-dark-700/50 backdrop-blur-sm rounded-2xl p-8 md:col-span-2 lg:col-span-2 reveal" style="transition-delay:.4s">
+            <div class="lg:flex lg:items-start lg:gap-8">
+              <div class="service-icon w-14 h-14 rounded-2xl ig5 flex items-center justify-center mb-6 lg:mb-0 flex-shrink-0">
+                <span class="iconify text-yellow-400 text-2xl" data-icon="lucide:message-square"></span>
+              </div>
+              <div class="flex-1">
+                <h3 class="text-xl font-semibold text-white mb-3">Asesorías Personalizadas</h3>
+                <p class="text-dark-100 text-sm leading-relaxed mb-5">Sesiones 1:1 para analizar tu canal, identificar oportunidades y crear un roadmap de crecimiento a medida.</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="text-[10px] font-medium text-yellow-300 bg-yellow-600/10 px-2.5 py-1 rounded-full">1:1</span>
+                  <span class="text-[10px] font-medium text-yellow-300 bg-yellow-600/10 px-2.5 py-1 rounded-full">Auditoría</span>
+                  <span class="text-[10px] font-medium text-yellow-300 bg-yellow-600/10 px-2.5 py-1 rounded-full">Roadmap</span>
+                </div>
+              </div>
+              <div class="mt-6 lg:mt-0 lg:ml-auto flex-shrink-0">
+                <a href="#contacto" class="btn-outline text-xs font-medium text-orange-300 px-5 py-2.5 rounded-lg inline-flex items-center gap-2">
+                  Agendar sesión <span class="iconify" data-icon="lucide:calendar"></span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="proceso" class="relative py-24 md:py-32 overflow-hidden">
+      <div class="absolute inset-0 bg-gradient-to-b from-dark-900 via-dark-800/50 to-dark-900"></div>
+      <div class="relative z-10 max-w-7xl mx-auto px-6">
+        <div class="text-center max-w-2xl mx-auto mb-20 reveal">
+          <div class="badge-pill inline-flex items-center gap-2 rounded-full px-4 py-1.5 mb-6">
+            <span class="iconify text-orange-400 text-sm" data-icon="lucide:workflow"></span>
+            <span class="text-xs font-medium text-orange-300 tracking-wide uppercase">Cómo funciona</span>
+          </div>
+          <h2 class="text-4xl md:text-5xl font-bold text-white tracking-tight mb-5">De la idea al <span class="gradient-text">impacto</span></h2>
+        </div>
+
+        <div class="relative max-w-4xl mx-auto">
+          <div class="absolute left-6 md:left-1/2 top-0 bottom-0 w-px step-line md:-translate-x-px"></div>
+
+          <div class="relative flex flex-col md:flex-row items-start gap-8 mb-16 reveal">
+            <div class="md:w-1/2 md:text-right md:pr-12 pl-16 md:pl-0">
+              <h3 class="text-xl font-semibold text-white mb-2">Diagnóstico</h3>
+              <p class="text-dark-100 text-sm leading-relaxed">Analizamos tu contenido, audiencia, nicho y competencia.</p>
+            </div>
+            <div class="absolute left-3 md:left-1/2 md:-translate-x-1/2 w-7 h-7 rounded-full bg-orange-600 border-4 border-dark-900 flex items-center justify-center z-10">
+              <span class="text-[10px] font-bold text-white">1</span>
+            </div>
+            <div class="md:w-1/2 md:pl-12 pl-16">
+              <div class="bg-dark-700/50 border border-dark-400/20 rounded-xl p-4 inline-flex items-center gap-3">
+                <span class="iconify text-orange-400 text-xl" data-icon="lucide:search"></span>
+                <span class="text-xs text-dark-100">Auditoría + análisis</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative flex flex-col md:flex-row-reverse items-start gap-8 mb-16 reveal" style="transition-delay:.15s">
+            <div class="md:w-1/2 md:text-left md:pl-12 pl-16">
+              <h3 class="text-xl font-semibold text-white mb-2">Estrategia</h3>
+              <p class="text-dark-100 text-sm leading-relaxed">Plan personalizado con calendario y metas claras.</p>
+            </div>
+            <div class="absolute left-3 md:left-1/2 md:-translate-x-1/2 w-7 h-7 rounded-full bg-klyp-600 border-4 border-dark-900 flex items-center justify-center z-10">
+              <span class="text-[10px] font-bold text-white">2</span>
+            </div>
+            <div class="md:w-1/2 md:pr-12 md:text-right pl-16 md:pl-0">
+              <div class="bg-dark-700/50 border border-dark-400/20 rounded-xl p-4 inline-flex items-center gap-3">
+                <span class="iconify text-klyp-400 text-xl" data-icon="lucide:target"></span>
+                <span class="text-xs text-dark-100">Plan a medida</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative flex flex-col md:flex-row items-start gap-8 mb-16 reveal" style="transition-delay:.3s">
+            <div class="md:w-1/2 md:text-right md:pr-12 pl-16 md:pl-0">
+              <h3 class="text-xl font-semibold text-white mb-2">Creación</h3>
+              <p class="text-dark-100 text-sm leading-relaxed">Editamos y producimos con estándares profesionales.</p>
+            </div>
+            <div class="absolute left-3 md:left-1/2 md:-translate-x-1/2 w-7 h-7 rounded-full bg-green-600 border-4 border-dark-900 flex items-center justify-center z-10">
+              <span class="text-[10px] font-bold text-white">3</span>
+            </div>
+            <div class="md:w-1/2 md:pl-12 pl-16">
+              <div class="bg-dark-700/50 border border-dark-400/20 rounded-xl p-4 inline-flex items-center gap-3">
+                <span class="iconify text-green-400 text-xl" data-icon="lucide:scissors"></span>
+                <span class="text-xs text-dark-100">Edición + branding</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative flex flex-col md:flex-row-reverse items-start gap-8 reveal" style="transition-delay:.45s">
+            <div class="md:w-1/2 md:text-left md:pl-12 pl-16">
+              <h3 class="text-xl font-semibold text-white mb-2">Escalamiento</h3>
+              <p class="text-dark-100 text-sm leading-relaxed">Publicamos, optimizamos y escalamos lo que funciona.</p>
+            </div>
+            <div class="absolute left-3 md:left-1/2 md:-translate-x-1/2 w-7 h-7 rounded-full bg-purple-600 border-4 border-dark-900 flex items-center justify-center z-10">
+              <span class="text-[10px] font-bold text-white">4</span>
+            </div>
+            <div class="md:w-1/2 md:pr-12 md:text-right pl-16 md:pl-0">
+              <div class="bg-dark-700/50 border border-dark-400/20 rounded-xl p-4 inline-flex items-center gap-3">
+                <span class="iconify text-purple-400 text-xl" data-icon="lucide:trending-up"></span>
+                <span class="text-xs text-dark-100">Crecimiento continuo</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="resultados" class="relative py-24 md:py-32 overflow-hidden">
+      <div class="orb w-[500px] h-[500px] bg-orange-600/4 top-[-200px] left-[30%]" style="animation-delay:1s"></div>
+      <div class="relative z-10 max-w-7xl mx-auto px-6">
+        <div class="text-center max-w-2xl mx-auto mb-20 reveal">
+          <div class="badge-pill inline-flex items-center gap-2 rounded-full px-4 py-1.5 mb-6">
+            <span class="iconify text-orange-400 text-sm" data-icon="lucide:bar-chart-3"></span>
+            <span class="text-xs font-medium text-orange-300 tracking-wide uppercase">Resultados reales</span>
+          </div>
+          <h2 class="text-4xl md:text-5xl font-bold text-white tracking-tight mb-5">Números que <span class="gradient-text-warm">hablan solos</span></h2>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mb-16">
+          <div class="stat-glow bg-dark-700/50 border border-dark-400/15 rounded-2xl p-6 md:p-8 text-center reveal">
+            <div class="text-4xl md:text-5xl font-bold text-white mb-2 counter" data-target="347" data-suffix="%">0%</div>
+            <div class="text-sm text-dark-100">Aumento en alcance</div>
+            <div class="mt-3 w-full h-1 bg-dark-400/30 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-orange-500 to-orange-600 rounded-full stat-bar" style="width:0%" data-width="85%"></div>
+            </div>
+          </div>
+
+          <div class="stat-glow bg-dark-700/50 border border-dark-400/15 rounded-2xl p-6 md:p-8 text-center reveal" style="transition-delay:.1s">
+            <div class="text-4xl md:text-5xl font-bold text-white mb-2 counter" data-target="5" data-suffix="x">0x</div>
+            <div class="text-sm text-dark-100">Más interacción</div>
+            <div class="mt-3 w-full h-1 bg-dark-400/30 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-klyp-500 to-klyp-600 rounded-full stat-bar" style="width:0%" data-width="90%"></div>
+            </div>
+          </div>
+
+          <div class="stat-glow bg-dark-700/50 border border-dark-400/15 rounded-2xl p-6 md:p-8 text-center reveal" style="transition-delay:.2s">
+            <div class="text-4xl md:text-5xl font-bold text-white mb-2 counter" data-target="12" data-suffix="K+">0K+</div>
+            <div class="text-sm text-dark-100">Nuevos seguidores/mes</div>
+            <div class="mt-3 w-full h-1 bg-dark-400/30 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-green-500 to-green-600 rounded-full stat-bar" style="width:0%" data-width="75%"></div>
+            </div>
+          </div>
+
+          <div class="stat-glow bg-dark-700/50 border border-dark-400/15 rounded-2xl p-6 md:p-8 text-center reveal" style="transition-delay:.3s">
+            <div class="text-4xl md:text-5xl font-bold text-white mb-2 counter" data-target="200" data-suffix="%">0%</div>
+            <div class="text-sm text-dark-100">Incremento en ingresos</div>
+            <div class="mt-3 w-full h-1 bg-dark-400/30 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-purple-500 to-purple-600 rounded-full stat-bar" style="width:0%" data-width="80%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal grid lg:grid-cols-5 gap-6">
+          <div class="lg:col-span-3 bg-dark-700/45 border border-white/[0.06] rounded-2xl p-6 md:p-8">
+            <div class="flex items-center justify-between gap-4 mb-8">
+              <div>
+                <p class="text-xs uppercase tracking-[0.2em] text-orange-300 mb-2">Panel de crecimiento</p>
+                <h3 class="text-2xl font-semibold text-white">Rendimiento de contenido</h3>
+              </div>
+              <span class="iconify text-orange-400 text-3xl" data-icon="lucide:activity"></span>
+            </div>
+            <div class="flex items-end gap-3 h-48">
+              <div class="flex-1 rounded-t-xl bg-orange-500/25 border border-orange-400/10" style="height:35%"></div>
+              <div class="flex-1 rounded-t-xl bg-orange-500/30 border border-orange-400/10" style="height:48%"></div>
+              <div class="flex-1 rounded-t-xl bg-orange-500/40 border border-orange-400/10" style="height:52%"></div>
+              <div class="flex-1 rounded-t-xl bg-orange-500/55 border border-orange-400/10" style="height:70%"></div>
+              <div class="flex-1 rounded-t-xl bg-orange-500/70 border border-orange-400/10" style="height:86%"></div>
+              <div class="flex-1 rounded-t-xl bg-orange-500/85 border border-orange-400/10" style="height:74%"></div>
+              <div class="flex-1 rounded-t-xl bg-orange-500 border border-orange-400/10" style="height:100%"></div>
+            </div>
+            <div class="flex justify-between mt-4 text-[11px] text-dark-200">
+              <span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-2 grid sm:grid-cols-2 lg:grid-cols-1 gap-6">
+            <div class="analytics-card p-6">
+              <div class="flex items-center gap-3 mb-4">
+                <span class="iconify text-klyp-400 text-2xl" data-icon="lucide:eye"></span>
+                <span class="text-sm text-dark-100">Visualizaciones</span>
+              </div>
+              <div class="text-3xl font-bold text-white mb-1">1.2M</div>
+              <div class="text-sm text-green-400">↑ 24.5% últimos 7 días</div>
+            </div>
+            <div class="analytics-card p-6">
+              <div class="flex items-center gap-3 mb-4">
+                <span class="iconify text-purple-400 text-2xl" data-icon="lucide:users"></span>
+                <span class="text-sm text-dark-100">Engagement</span>
+              </div>
+              <div class="text-3xl font-bold text-white mb-1">8.7%</div>
+              <div class="text-sm text-green-400">↑ 3.2% últimos 7 días</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="testimonios" class="relative py-24 md:py-32 overflow-hidden">
+      <div class="absolute inset-0 bg-gradient-to-b from-dark-900 via-dark-800/30 to-dark-900"></div>
+      <div class="relative z-10 max-w-7xl mx-auto px-6">
+        <div class="text-center max-w-2xl mx-auto mb-20 reveal">
+          <div class="badge-pill inline-flex items-center gap-2 rounded-full px-4 py-1.5 mb-6">
+            <span class="iconify text-orange-400 text-sm" data-icon="lucide:star"></span>
+            <span class="text-xs font-medium text-orange-300 tracking-wide uppercase">Testimonios</span>
+          </div>
+          <h2 class="text-4xl md:text-5xl font-bold text-white tracking-tight mb-5">Lo que dicen nuestros <span class="gradient-text">creadores</span></h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <article class="bg-dark-700/40 border border-orange-500/10 backdrop-blur-sm rounded-2xl p-8 reveal">
+            <div class="flex items-center gap-1 mb-5">
+              <span class="iconify text-yellow-400" data-icon="lucide:star"></span><span class="iconify text-yellow-400" data-icon="lucide:star"></span><span class="iconify text-yellow-400" data-icon="lucide:star"></span><span class="iconify text-yellow-400" data-icon="lucide:star"></span><span class="iconify text-yellow-400" data-icon="lucide:star"></span>
+            </div>
+            <p class="text-dark-50 text-sm leading-relaxed mb-6">"En 3 meses pasé de 5K a 45K seguidores en TikTok. La edición que hacen es increíble, cada video se siente premium."</p>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-br from-orange-500 to-red-600 flex items-center justify-center text-white text-sm font-bold">VM</div>
+              <div><div class="text-sm font-medium text-white">Valentina Mejía</div><div class="text-xs text-dark-200">@valentina.crea · 45K</div></div>
+            </div>
+          </article>
+
+          <article class="bg-dark-700/40 border border-orange-500/10 backdrop-blur-sm rounded-2xl p-8 reveal" style="transition-delay:.15s">
+            <div class="flex items-center gap-1 mb-5">
+              <span class="iconify text-yellow-400" data-icon="lucide:star"></span><span class="iconify text-yellow-400" data-icon="lucide:star"></span><span class="iconify text-yellow-400" data-icon="lucide:star"></span><span class="iconify text-yellow-400" data-icon="lucide:star"></span><span class="iconify text-yellow-400" data-icon="lucide:star"></span>
+            </div>
+            <p class="text-dark-50 text-sm leading-relaxed mb-6">"La asesoría personalizada fue un game-changer. Ahora mis patrocinadores me pagan el doble por contenido mejor estructurado."</p>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-br from-klyp-500 to-green-600 flex items-center justify-center text-white text-sm font-bold">CR</div>
+              <div><div class="text-sm font-medium text-white">Carlos Ramírez</div><div class="text-xs text-dark-200">@carlos.tech · 120K</div></div>
+            </div>
+          </article>
+
+          <article class="bg-dark-700/40 border border-orange-500/10 backdrop-blur-sm rounded-2xl p-8 reveal" style="transition-delay:.3s">
+            <div class="flex items-center gap-1 mb-5">
+              <span class="iconify text-yellow-400" data-icon="lucide:star"></span><span class="iconify text-yellow-400" data-icon="lucide:star"></span><span class="iconify text-yellow-400" data-icon="lucide:star"></span><span class="iconify text-yellow-400" data-icon="lucide:star"></span><span class="iconify text-yellow-400" data-icon="lucide:star"></span>
+            </div>
+            <p class="text-dark-50 text-sm leading-relaxed mb-6">"Yo grababa y ellos se encargaban de todo: edición, subtítulos, publicación, estrategia. Mi canal creció 300% en alcance."</p>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center text-white text-sm font-bold">LA</div>
+              <div><div class="text-sm font-medium text-white">Laura Aguilar</div><div class="text-xs text-dark-200">@laura.fit · 89K</div></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="precios" class="relative py-24 md:py-32 overflow-hidden">
+      <div class="relative z-10 max-w-7xl mx-auto px-6">
+        <div class="text-center max-w-2xl mx-auto mb-20 reveal">
+          <div class="badge-pill inline-flex items-center gap-2 rounded-full px-4 py-1.5 mb-6">
+            <span class="iconify text-orange-400 text-sm" data-icon="lucide:credit-card"></span>
+            <span class="text-xs font-medium text-orange-300 tracking-wide uppercase">Precios</span>
+          </div>
+          <h2 class="text-4xl md:text-5xl font-bold text-white tracking-tight mb-5">Planes que se adaptan a <span class="gradient-text">tu ritmo</span></h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+          <article class="pricing-card bg-dark-700/40 backdrop-blur-sm rounded-2xl p-8 reveal">
+            <div class="text-sm font-medium text-dark-100 mb-2">Starter</div>
+            <div class="flex items-baseline gap-1 mb-1"><span class="text-4xl font-bold text-white">$297</span><span class="text-dark-200 text-sm">/mes</span></div>
+            <p class="text-xs text-dark-200 mb-8">Para creadores que empiezan</p>
+            <ul class="space-y-3 mb-8">
+              <li class="flex items-start gap-3 text-sm text-dark-100"><span class="iconify text-orange-400 text-base mt-0.5 flex-shrink-0" data-icon="lucide:check"></span>8 videos editados/mes</li>
+              <li class="flex items-start gap-3 text-sm text-dark-100"><span class="iconify text-orange-400 text-base mt-0.5 flex-shrink-0" data-icon="lucide:check"></span>Subtítulos estilizados</li>
+              <li class="flex items-start gap-3 text-sm text-dark-100"><span class="iconify text-orange-400 text-base mt-0.5 flex-shrink-0" data-icon="lucide:check"></span>1 plataforma</li>
+              <li class="flex items-start gap-3 text-sm text-dark-100"><span class="iconify text-orange-400 text-base mt-0.5 flex-shrink-0" data-icon="lucide:check"></span>Entrega en 48h</li>
+            </ul>
+            <a href="#contacto" data-plan="Starter" class="plan-link btn-outline w-full text-sm font-medium text-dark-50 px-6 py-3 rounded-xl inline-flex items-center justify-center">Empezar con Starter</a>
+          </article>
+
+          <article class="pricing-card pricing-featured backdrop-blur-sm rounded-2xl p-8 relative reveal" style="transition-delay:.15s">
+            <div class="absolute -top-3 left-1/2 -translate-x-1/2 featured-badge text-white text-[10px] font-bold uppercase tracking-wider px-4 py-1 rounded-full">Más popular</div>
+            <div class="text-sm font-medium text-orange-300 mb-2">Pro</div>
+            <div class="flex items-baseline gap-1 mb-1"><span class="text-4xl font-bold text-white">$597</span><span class="text-dark-200 text-sm">/mes</span></div>
+            <p class="text-xs text-dark-200 mb-8">Para creadores en crecimiento</p>
+            <ul class="space-y-3 mb-8">
+              <li class="flex items-start gap-3 text-sm text-dark-50"><span class="iconify text-orange-400 text-base mt-0.5 flex-shrink-0" data-icon="lucide:check"></span>20 videos editados/mes</li>
+              <li class="flex items-start gap-3 text-sm text-dark-50"><span class="iconify text-orange-400 text-base mt-0.5 flex-shrink-0" data-icon="lucide:check"></span>Efectos premium</li>
+              <li class="flex items-start gap-3 text-sm text-dark-50"><span class="iconify text-orange-400 text-base mt-0.5 flex-shrink-0" data-icon="lucide:check"></span>3 plataformas</li>
+              <li class="flex items-start gap-3 text-sm text-dark-50"><span class="iconify text-orange-400 text-base mt-0.5 flex-shrink-0" data-icon="lucide:check"></span>Estrategia de crecimiento</li>
+            </ul>
+            <a href="#contacto" data-plan="Pro" class="plan-link btn-primary w-full text-sm font-semibold text-white px-6 py-3 rounded-xl inline-flex items-center justify-center gap-2">Empezar con Pro <span class="iconify" data-icon="lucide:arrow-right"></span></a>
+          </article>
+
+          <article class="pricing-card bg-dark-700/40 backdrop-blur-sm rounded-2xl p-8 reveal" style="transition-delay:.3s">
+            <div class="text-sm font-medium text-dark-100 mb-2">Elite</div>
+            <div class="flex items-baseline gap-1 mb-1"><span class="text-4xl font-bold text-white">$1,297</span><span class="text-dark-200 text-sm">/mes</span></div>
+            <p class="text-xs text-dark-200 mb-8">Para creadores serios</p>
+            <ul class="space-y-3 mb-8">
+              <li class="flex items-start gap-3 text-sm text-dark-100"><span class="iconify text-orange-400 text-base mt-0.5 flex-shrink-0" data-icon="lucide:check"></span>Videos ilimitados</li>
+              <li class="flex items-start gap-3 text-sm text-dark-100"><span class="iconify text-orange-400 text-base mt-0.5 flex-shrink-0" data-icon="lucide:check"></span>Edición cinematográfica</li>
+              <li class="flex items-start gap-3 text-sm text-dark-100"><span class="iconify text-orange-400 text-base mt-0.5 flex-shrink-0" data-icon="lucide:check"></span>Todas las plataformas</li>
+              <li class="flex items-start gap-3 text-sm text-dark-100"><span class="iconify text-orange-400 text-base mt-0.5 flex-shrink-0" data-icon="lucide:check"></span>2 asesorías 1:1/mes</li>
+            </ul>
+            <a href="#contacto" data-plan="Elite" class="plan-link btn-outline w-full text-sm font-medium text-dark-50 px-6 py-3 rounded-xl inline-flex items-center justify-center">Empezar con Elite</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="relative py-24 md:py-32 overflow-hidden">
+      <div class="absolute inset-0 bg-gradient-to-b from-dark-900 via-dark-800/30 to-dark-900"></div>
+      <div class="relative z-10 max-w-3xl mx-auto px-6">
+        <div class="text-center mb-16 reveal">
+          <div class="badge-pill inline-flex items-center gap-2 rounded-full px-4 py-1.5 mb-6">
+            <span class="iconify text-orange-400 text-sm" data-icon="lucide:help-circle"></span>
+            <span class="text-xs font-medium text-orange-300 tracking-wide uppercase">Preguntas frecuentes</span>
+          </div>
+          <h2 class="text-4xl md:text-5xl font-bold text-white tracking-tight">¿Tienes dudas?</h2>
+        </div>
+
+        <div class="space-y-0 reveal">
+          <div class="faq-item py-5 cursor-pointer" onclick="toggleFaq(this)">
+            <div class="flex items-center justify-between gap-4">
+              <h3 class="text-base font-medium text-white">¿Qué formatos de video editan?</h3>
+              <span class="iconify faq-chevron text-dark-200 text-xl flex-shrink-0" data-icon="lucide:chevron-down"></span>
+            </div>
+            <div class="faq-answer"><p class="text-sm text-dark-100 leading-relaxed pt-4">Instagram Reels, TikToks, YouTube Shorts, historias, contenido horizontal para YouTube y transmisiones en vivo.</p></div>
+          </div>
+
+          <div class="faq-item py-5 cursor-pointer" onclick="toggleFaq(this)">
+            <div class="flex items-center justify-between gap-4">
+              <h3 class="text-base font-medium text-white">¿Cuánto tiempo tardan en entregar?</h3>
+              <span class="iconify faq-chevron text-dark-200 text-xl flex-shrink-0" data-icon="lucide:chevron-down"></span>
+            </div>
+            <div class="faq-answer"><p class="text-sm text-dark-100 leading-relaxed pt-4">Starter 48h, Pro 24h, Elite 12h urgente. Todas incluyen una ronda de revisiones sin costo.</p></div>
+          </div>
+
+          <div class="faq-item py-5 cursor-pointer" onclick="toggleFaq(this)">
+            <div class="flex items-center justify-between gap-4">
+              <h3 class="text-base font-medium text-white">¿Necesito experiencia previa?</h3>
+              <span class="iconify faq-chevron text-dark-200 text-xl flex-shrink-0" data-icon="lucide:chevron-down"></span>
+            </div>
+            <div class="faq-answer"><p class="text-sm text-dark-100 leading-relaxed pt-4">No. KLYP se encarga de la parte técnica y estratégica para que tú te enfoques en crear.</p></div>
+          </div>
+
+          <div class="faq-item py-5 cursor-pointer" onclick="toggleFaq(this)">
+            <div class="flex items-center justify-between gap-4">
+              <h3 class="text-base font-medium text-white">¿Puedo cancelar en cualquier momento?</h3>
+              <span class="iconify faq-chevron text-dark-200 text-xl flex-shrink-0" data-icon="lucide:chevron-down"></span>
+            </div>
+            <div class="faq-answer"><p class="text-sm text-dark-100 leading-relaxed pt-4">Sí. Sin contratos de permanencia. Cancela cuando quieras sin penalizaciones.</p></div>
+          </div>
+
+          <div class="faq-item py-5 cursor-pointer" onclick="toggleFaq(this)">
+            <div class="flex items-center justify-between gap-4">
+              <h3 class="text-base font-medium text-white">¿Cómo funciona el onboarding?</h3>
+              <span class="iconify faq-chevron text-dark-200 text-xl flex-shrink-0" data-icon="lucide:chevron-down"></span>
+            </div>
+            <div class="faq-answer"><p class="text-sm text-dark-100 leading-relaxed pt-4">Llamada de 30 minutos para conocer tu contenido. Se define editor, estrategia y calendario de ejecución.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" class="relative py-24 md:py-32 overflow-hidden">
+      <div class="relative z-10 max-w-7xl mx-auto px-6">
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+          <div class="reveal">
+            <div class="badge-pill inline-flex items-center gap-2 rounded-full px-4 py-1.5 mb-6">
+              <span class="iconify text-orange-400 text-sm" data-icon="lucide:mail"></span>
+              <span class="text-xs font-medium text-orange-300 tracking-wide uppercase">Comienza hoy</span>
+            </div>
+            <h2 class="text-4xl md:text-5xl font-bold text-white tracking-tight mb-5">¿Listo para potenciar tu <span class="gradient-text">contenido</span>?</h2>
+            <p class="text-dark-100 text-lg leading-relaxed mb-10">Deja tus datos y recibe una propuesta personalizada para tu contenido, tus redes y tus metas.</p>
+
+            <div class="space-y-5">
+              <div class="flex items-center gap-4">
+                <div class="w-11 h-11 rounded-xl bg-orange-600/10 border border-orange-600/15 flex items-center justify-center flex-shrink-0">
+                  <span class="iconify text-orange-400 text-lg" data-icon="lucide:clock"></span>
+                </div>
+                <div><div class="text-sm font-medium text-white">Respuesta en 24h</div><div class="text-xs text-dark-200">Sin robots</div></div>
+              </div>
+              <div class="flex items-center gap-4">
+                <div class="w-11 h-11 rounded-xl bg-green-600/10 border border-green-600/15 flex items-center justify-center flex-shrink-0">
+                  <span class="iconify text-green-400 text-lg" data-icon="lucide:message-circle"></span>
+                </div>
+                <div><div class="text-sm font-medium text-white">Soporte directo</div><div class="text-xs text-dark-200">Comunicación clara y rápida</div></div>
+              </div>
+              <div class="flex items-center gap-4">
+                <div class="w-11 h-11 rounded-xl bg-purple-600/10 border border-purple-600/15 flex items-center justify-center flex-shrink-0">
+                  <span class="iconify text-purple-400 text-lg" data-icon="lucide:shield-check"></span>
+                </div>
+                <div><div class="text-sm font-medium text-white">Sin compromiso</div><div class="text-xs text-dark-200">Consulta inicial gratuita</div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="reveal" style="transition-delay:.2s">
+            <form id="contact-form" class="bg-dark-700/50 backdrop-blur-sm border border-dark-400/20 rounded-2xl p-8 md:p-10" onsubmit="handleSubmit(event)">
+              <div class="space-y-5">
+                <div>
+                  <label for="nombre" class="block text-xs font-medium text-dark-100 mb-2 uppercase tracking-wider">Nombre completo</label>
+                  <input id="nombre" name="nombre" type="text" required placeholder="Tu nombre" class="w-full bg-dark-800/50 border border-dark-400/30 rounded-xl px-4 py-3 text-sm text-white placeholder-dark-200 focus:outline-none focus:border-orange-500/50 focus:ring-1 focus:ring-orange-500/30 transition-colors">
+                </div>
+                <div>
+                  <label for="email" class="block text-xs font-medium text-dark-100 mb-2 uppercase tracking-wider">Email</label>
+                  <input id="email" name="email" type="email" required placeholder="tu@email.com" class="w-full bg-dark-800/50 border border-dark-400/30 rounded-xl px-4 py-3 text-sm text-white placeholder-dark-200 focus:outline-none focus:border-orange-500/50 focus:ring-1 focus:ring-orange-500/30 transition-colors">
+                </div>
+                <div>
+                  <label for="red" class="block text-xs font-medium text-dark-100 mb-2 uppercase tracking-wider">Red social principal</label>
+                  <select id="red" name="red_social" required class="w-full bg-dark-800/50 border border-dark-400/30 rounded-xl px-4 py-3 text-sm text-dark-200 focus:outline-none focus:border-orange-500/50 focus:ring-1 focus:ring-orange-500/30 transition-colors appearance-none cursor-pointer">
+                    <option value="" disabled selected>Selecciona</option>
+                    <option>TikTok</option><option>Instagram</option><option>YouTube</option><option>Twitch</option><option>Múltiples</option><option>Otra</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="objetivo" class="block text-xs font-medium text-dark-100 mb-2 uppercase tracking-wider">Objetivo principal</label>
+                  <select id="objetivo" name="objetivo" required class="w-full bg-dark-800/50 border border-dark-400/30 rounded-xl px-4 py-3 text-sm text-dark-200 focus:outline-none focus:border-orange-500/50 focus:ring-1 focus:ring-orange-500/30 transition-colors appearance-none cursor-pointer">
+                    <option value="" disabled selected>Selecciona</option>
+                    <option>Crecer mi audiencia</option><option>Mejorar calidad</option><option>Monetizar</option><option>Branding personal</option><option>Todos</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="plan" class="block text-xs font-medium text-dark-100 mb-2 uppercase tracking-wider">Plan de interés</label>
+                  <input id="plan" name="plan" type="text" value="Por definir" class="w-full bg-dark-800/50 border border-dark-400/30 rounded-xl px-4 py-3 text-sm text-white placeholder-dark-200 focus:outline-none focus:border-orange-500/50 focus:ring-1 focus:ring-orange-500/30 transition-colors">
+                </div>
+                <div>
+                  <label for="mensaje" class="block text-xs font-medium text-dark-100 mb-2 uppercase tracking-wider">Cuéntanos más</label>
+                  <textarea id="mensaje" name="mensaje" rows="3" placeholder="Tu nicho, seguidores, lo que necesitas..." class="w-full bg-dark-800/50 border border-dark-400/30 rounded-xl px-4 py-3 text-sm text-white placeholder-dark-200 focus:outline-none focus:border-orange-500/50 focus:ring-1 focus:ring-orange-500/30 transition-colors resize-none"></textarea>
+                </div>
+                <button type="submit" class="btn-primary w-full text-sm font-semibold text-white px-6 py-3.5 rounded-xl inline-flex items-center justify-center gap-2">
+                  Enviar solicitud <span class="iconify" data-icon="lucide:send"></span>
+                </button>
+                <p class="text-[11px] text-dark-200 leading-relaxed">Este formulario queda listo para conectar con Formspree, EmailJS, Google Sheets o un backend propio. Por ahora muestra confirmación local para pruebas.</p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="relative py-24 overflow-hidden">
+      <div class="absolute inset-0 bg-gradient-to-r from-orange-900/20 via-purple-900/15 to-orange-900/20"></div>
+      <div class="absolute inset-0 bg-grid opacity-30"></div>
+      <div class="relative z-10 max-w-4xl mx-auto px-6 text-center reveal">
+        <div class="mb-8 inline-block relative">
+          <div class="logo-glow-ring" style="width:140%;height:140%;top:-20%;left:-20%"></div>
+          <a href="#inicio" class="mb-8 inline-block relative">
+            <img src="assets/logo-klyp.png" alt="KLYP" class="logo-cta relative z-10">
+          </a>
+        </div>
+        <h2 class="text-3xl md:text-5xl font-bold text-white tracking-tight mb-5">Tu próximo video viral empieza <span class="gradient-text">aquí</span></h2>
+        <p class="text-dark-100 text-lg mb-8 max-w-xl mx-auto">Únete a creadores que ya están creciendo con KLYP.</p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="#contacto" class="btn-primary text-sm font-semibold text-white px-10 py-4 rounded-xl inline-flex items-center gap-2">
+            Comenzar ahora — Es gratis <span class="iconify" data-icon="lucide:arrow-right"></span>
+          </a>
+          <a href="#precios" class="text-sm text-dark-100 hover:text-white transition-colors inline-flex items-center gap-1">
+            Ver precios <span class="iconify" data-icon="lucide:chevron-right"></span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/[0.04] bg-dark-900">
+    <div class="max-w-7xl mx-auto px-6 py-16">
+      <div class="grid md:grid-cols-4 gap-12 mb-16">
+        <div class="md:col-span-1">
+          <a href="#inicio" class="inline-block mb-5"><img src="assets/logo-klyp.png" alt="KLYP" class="logo-footer"></a>
+          <p class="text-sm text-dark-200 leading-relaxed mb-6">Potenciamos creadores con edición, estrategia y branding profesional.</p>
+          <div class="flex items-center gap-3">
+            <a href="#contacto" class="w-9 h-9 rounded-lg bg-dark-700 border border-dark-400/20 flex items-center justify-center text-dark-100 hover:text-white hover:border-orange-500/30 transition-all" aria-label="Instagram"><span class="iconify text-base" data-icon="lucide:instagram"></span></a>
+            <a href="#contacto" class="w-9 h-9 rounded-lg bg-dark-700 border border-dark-400/20 flex items-center justify-center text-dark-100 hover:text-white hover:border-orange-500/30 transition-all" aria-label="Twitter X"><span class="iconify text-base" data-icon="lucide:twitter"></span></a>
+            <a href="#contacto" class="w-9 h-9 rounded-lg bg-dark-700 border border-dark-400/20 flex items-center justify-center text-dark-100 hover:text-white hover:border-orange-500/30 transition-all" aria-label="YouTube"><span class="iconify text-base" data-icon="lucide:youtube"></span></a>
+            <a href="#contacto" class="w-9 h-9 rounded-lg bg-dark-700 border border-dark-400/20 flex items-center justify-center text-dark-100 hover:text-white hover:border-orange-500/30 transition-all" aria-label="LinkedIn"><span class="iconify text-base" data-icon="lucide:linkedin"></span></a>
+          </div>
+        </div>
+        <div>
+          <h4 class="text-xs font-semibold text-dark-50 uppercase tracking-[0.15em] mb-5">Servicios</h4>
+          <ul class="space-y-3">
+            <li><a href="#servicios" class="text-sm text-dark-200 hover:text-white transition-colors">Edición de Video</a></li>
+            <li><a href="#servicios" class="text-sm text-dark-200 hover:text-white transition-colors">Gestión de Redes</a></li>
+            <li><a href="#servicios" class="text-sm text-dark-200 hover:text-white transition-colors">Estrategias</a></li>
+            <li><a href="#servicios" class="text-sm text-dark-200 hover:text-white transition-colors">Branding</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-xs font-semibold text-dark-50 uppercase tracking-[0.15em] mb-5">Empresa</h4>
+          <ul class="space-y-3">
+            <li><a href="#inicio" class="text-sm text-dark-200 hover:text-white transition-colors">Sobre nosotros</a></li>
+            <li><a href="#resultados" class="text-sm text-dark-200 hover:text-white transition-colors">Casos de éxito</a></li>
+            <li><a href="#contacto" class="text-sm text-dark-200 hover:text-white transition-colors">Contacto</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-xs font-semibold text-dark-50 uppercase tracking-[0.15em] mb-5">Publicación</h4>
+          <ul class="space-y-3">
+            <li><span class="text-sm text-dark-200">Repo sugerido:</span></li>
+            <li><code class="text-xs text-orange-300 bg-orange-500/10 px-2 py-1 rounded">klyp-digital-marketing</code></li>
+            <li><a href="#contacto" class="text-sm text-dark-200 hover:text-white transition-colors">Solicitar propuesta</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-8 border-t border-white/[0.04] flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="text-xs text-dark-200">© 2025 KLYP. Todos los derechos reservados.</p>
+        <a href="#inicio" class="text-xs text-dark-200 tracking-widest hover:text-orange-400 transition-colors">CREA. EDITA. IMPACTA.</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMenu(){
+      const menu = document.getElementById('mobile-menu');
+      const icon = document.getElementById('menu-icon');
+      menu.classList.toggle('open');
+      icon.setAttribute('data-icon', menu.classList.contains('open') ? 'lucide:x' : 'lucide:menu');
+    }
+
+    function toggleFaq(item){
+      const wasOpen = item.classList.contains('active');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+      if(!wasOpen) item.classList.add('active');
+    }
+
+    function showToast(message){
+      const toast = document.getElementById('toast');
+      const text = document.getElementById('toast-message');
+      text.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 4000);
+    }
+
+    function handleSubmit(event){
+      event.preventDefault();
+      showToast('¡Solicitud enviada! Te contactaremos en menos de 24h.');
+      event.target.reset();
+      document.getElementById('plan').value = 'Por definir';
+    }
+
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold:.1, rootMargin:'0px 0px -50px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    function animateCounter(el){
+      const target = parseInt(el.dataset.target, 10);
+      const suffix = el.dataset.suffix || '';
+      const duration = 2000;
+      const start = performance.now();
+
+      function update(now){
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.round(target * eased);
+        el.textContent = (target >= 1000 ? current.toLocaleString() : current) + suffix;
+        if(progress < 1) requestAnimationFrame(update);
+      }
+
+      requestAnimationFrame(update);
+    }
+
+    const counterObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting && !entry.target.dataset.animated){
+          entry.target.dataset.animated = 'true';
+          animateCounter(entry.target);
+        }
+      });
+    }, { threshold:.5 });
+
+    document.querySelectorAll('.counter').forEach(el => counterObserver.observe(el));
+
+    const barObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting && !entry.target.dataset.animated){
+          entry.target.dataset.animated = 'true';
+          setTimeout(() => {
+            entry.target.style.transition = 'width 1.5s cubic-bezier(.4,0,.2,1)';
+            entry.target.style.width = entry.target.dataset.width;
+          }, 300);
+        }
+      });
+    }, { threshold:.5 });
+
+    document.querySelectorAll('.stat-bar').forEach(el => barObserver.observe(el));
+
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').style.borderBottomColor = window.scrollY > 100 ? 'rgba(255,146,43,.06)' : 'rgba(255,255,255,.04)';
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(event){
+        const href = this.getAttribute('href');
+        if(!href || href === '#') return;
+
+        const target = document.querySelector(href);
+        if(target){
+          event.preventDefault();
+          window.scrollTo({
+            top: target.getBoundingClientRect().top + window.scrollY - 80,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+
+    document.querySelectorAll('.plan-link').forEach(link => {
+      link.addEventListener('click', () => {
+        const planInput = document.getElementById('plan');
+        if(planInput) planInput.value = link.dataset.plan || 'Por definir';
+      });
+    });
+  </script>
+</body>
+</html>
